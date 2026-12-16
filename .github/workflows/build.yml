@@ -9,8 +9,13 @@ jobs:
         with:
           distribution: temurin
           java-version: 17
-      - run: chmod +x gradlew && ./gradlew assembleDebug
+      - name: Build
+        run: |
+          unzip -q *.zip -d proj
+          cd "$(dirname "$(find proj -name gradlew | head -1)")"
+          chmod +x gradlew
+          ./gradlew assembleDebug
       - uses: actions/upload-artifact@v4
         with:
           name: app-debug
-          path: app/build/outputs/apk/debug/app-debug.apk
+          path: proj/**/app/build/outputs/apk/debug/app-debug.apk
